@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-sans: "DM Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --surface-canvas: #060b16;
+    --surface-card: #0b1528;
+    --surface-elevated: #11203b;
+    --border-hairline: rgba(148, 163, 184, 0.18);
+    --accent-ice: #7dd3fc;
+    --accent-silver: #cbd5e1;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: #f1f5f9;
+    overflow-x: clip;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Calm Chic Blue-Toned Backdrop & Brushed Metallic Utilities */
+.bg-calm-blue-canvas {
+  background:
+    radial-gradient(ellipse 80% 55% at 15% 10%, rgba(30, 64, 135, 0.28), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 85% 28%, rgba(56, 189, 248, 0.10), transparent 62%),
+    radial-gradient(ellipse 90% 60% at 50% 85%, rgba(15, 39, 86, 0.36), transparent 70%),
+    linear-gradient(180deg, #060b16 0%, #091326 48%, #071021 100%);
+}
+
+.metallic-cta {
+  background: linear-gradient(135deg, #f1f5f9 0%, #bae6fd 52%, #7dd3fc 100%);
+  color: #060b16;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 8px 24px -8px rgba(125, 211, 252, 0.35);
+}
+
+.metallic-cta:hover {
+  background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 50%, #bae6fd 100%);
+}
+
+.metallic-sheen-text {
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 48%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 2.5D Perspective & GPU Compositor Layers */
+.perspective-stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.gpu-layer {
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Custom Cursor Hide Native Pointer only on fine-pointer desktops */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+/* Marquee Animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
